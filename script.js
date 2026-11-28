@@ -2,22 +2,33 @@ document.documentElement.classList.add("js");
 
 const hero = document.querySelector(".hero");
 const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
-let heroFrame = 0;
+const chargeLabel = document.querySelector("#hero-charge");
+const tunnel = document.querySelector(".project-tunnel");
+let scrollFrame = 0;
 
-function updateHero() {
+function updateScrollEffects() {
+  const travel = hero.offsetHeight - hero.firstElementChild.offsetHeight;
   const distance = Math.max(0, -hero.getBoundingClientRect().top);
-  hero.style.setProperty("--hero-shift", `${Math.min(distance * 0.22, 115)}px`);
-  heroFrame = 0;
+  const charge = travel > 0 ? Math.min(1, distance / travel) : 1;
+  hero.style.setProperty("--charge", charge.toFixed(3));
+  chargeLabel.textContent = `${Math.round(charge * 100)}%`;
+
+  const bounds = tunnel.getBoundingClientRect();
+  const tilt = Math.min(1, Math.max(0, (bounds.top - innerHeight * 0.3) / (innerHeight * 0.5)));
+  tunnel.style.setProperty("--tunnel-tilt", tilt.toFixed(3));
+  scrollFrame = 0;
 }
 
-function scheduleHeroUpdate() {
-  if (!motionPreference.matches && !heroFrame) {
-    heroFrame = requestAnimationFrame(updateHero);
+function scheduleScrollUpdate() {
+  if (!motionPreference.matches && !scrollFrame) {
+    scrollFrame = requestAnimationFrame(updateScrollEffects);
   }
 }
 
-window.addEventListener("scroll", scheduleHeroUpdate, { passive: true });
-scheduleHeroUpdate();
+window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
+window.addEventListener("resize", scheduleScrollUpdate, { passive: true });
+motionPreference.addEventListener("change", scheduleScrollUpdate);
+scheduleScrollUpdate();
 
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
