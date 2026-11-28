@@ -1,13 +1,23 @@
-const cursorGlow = document.querySelector(".cursor-glow");
-if (matchMedia("(pointer:fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
- let pending = false, x = 0, y = 0;
- window.addEventListener('pointermove', event => {
-  x = event.clientX; y = event.clientY;
-  if (!pending) { pending = true; requestAnimationFrame(() => {
-   cursorGlow.style.left = `${x}px`; cursorGlow.style.top = `${y}px`; pending = false;
-  }); }
- }, {passive:true});
+document.documentElement.classList.add("js");
+
+const hero = document.querySelector(".hero");
+const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+let heroFrame = 0;
+
+function updateHero() {
+  const distance = Math.max(0, -hero.getBoundingClientRect().top);
+  hero.style.setProperty("--hero-shift", `${Math.min(distance * 0.22, 115)}px`);
+  heroFrame = 0;
 }
+
+function scheduleHeroUpdate() {
+  if (!motionPreference.matches && !heroFrame) {
+    heroFrame = requestAnimationFrame(updateHero);
+  }
+}
+
+window.addEventListener("scroll", scheduleHeroUpdate, { passive: true });
+scheduleHeroUpdate();
 
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
@@ -17,7 +27,12 @@ const revealObserver = new IntersectionObserver((entries) => {
     }
   });
 }, { threshold: 0.12 });
-document.querySelectorAll(".reveal").forEach((element) => { element.classList.add("reveal-pending"); revealObserver.observe(element); });
+if (!motionPreference.matches) {
+  document.querySelectorAll(".reveal").forEach((element) => {
+    element.classList.add("reveal-pending");
+    revealObserver.observe(element);
+  });
+}
 
 const toggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav-links");
@@ -25,36 +40,18 @@ toggle.addEventListener("click", () => {
   const isOpen = nav.classList.toggle("open");
   toggle.setAttribute("aria-expanded", String(isOpen));
 });
-nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+function closeMenu() {
   nav.classList.remove("open");
   toggle.setAttribute("aria-expanded", "false");
-}));
-
-const typing = document.querySelector(".typing");
-const words = typing.dataset.words.split("|");
-let wordIndex = 0, charIndex = words[0].length, deleting = false;
-function typeLoop() {
-  if (document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches) { setTimeout(typeLoop, 1000); return; }
-  const word = words[wordIndex];
-  if (!deleting) {
-    charIndex++;
-    typing.textContent = word.slice(0, charIndex);
-    if (charIndex >= word.length) {
-      deleting = true;
-      setTimeout(typeLoop, 1450);
-      return;
-    }
-  } else {
-    charIndex--;
-    typing.textContent = word.slice(0, charIndex);
-    if (charIndex <= 0) {
-      deleting = false;
-      wordIndex = (wordIndex + 1) % words.length;
-    }
-  }
-  setTimeout(typeLoop, deleting ? 38 : 75);
 }
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setTimeout(typeLoop, 1800);
+nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && nav.classList.contains("open")) {
+    closeMenu();
+    toggle.focus();
+  }
+});
+
 document.querySelector("#year").textContent = new Date().getFullYear();
 
 const sections = [...document.querySelectorAll("main section[id]")];
@@ -103,7 +100,7 @@ sections.forEach((section) => sectionObserver.observe(section));
  const ctx = canvas.getContext('2d');
  const motion = matchMedia('(prefers-reduced-motion: reduce)');
  let frame = 0, last = 0, phase = 'idle', started = 0, timer = 0, finishTimer = 0;
- let w = 0, h = 0, stars = [], fromReplay = false;
+ let w = 0, h = 0, stars = [];
  const randomStar = () => ({x:Math.random()*2-1,y:Math.random()*2-1,z:Math.random()*1.9+.1});
  function resize() {
   w = innerWidth; h = innerHeight;
@@ -172,14 +169,10 @@ sections.forEach((section) => sectionObserver.observe(section));
  dialog.addEventListener('close',()=>{
   stop();clearTimeout(timer);clearTimeout(finishTimer);phase='idle';
   document.body.classList.remove('intro-open');
-  try{sessionStorage.setItem('asal-space-intro','seen');}catch{}
-  if(fromReplay)replay.focus({preventScroll:true});
-  else{const title=document.querySelector('.hero h1');title.tabIndex=-1;title.focus({preventScroll:true});}
+  replay.focus({preventScroll:true});
  });
- replay.addEventListener('click',()=>{fromReplay=true;open();});
+ replay.addEventListener('click',()=>{open();});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else run();});
  window.addEventListener('resize',resize,{passive:true});
  motion.addEventListener('change',()=>{stop();if(motion.matches&&phase==='flying')close();else run();});
- let seen=false;try{seen=sessionStorage.getItem('asal-space-intro')==='seen';}catch{}
- if(!seen&&!location.hash)open();
 })();
