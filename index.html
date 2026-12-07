@@ -1,136 +1,648 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070710">
-  <meta name="description" content="Asal Baharlouie — aspiring cybersecurity professional exploring network security, Linux, Python and DevOps.">
-  <title>Asal Baharlouie — Cybersecurity & Python</title>
+  <title>Asal Baharlouie — Case File 0xA5A1</title>
+  <meta name="description" content="Asal Baharlouie — aspiring cybersecurity professional. Networking, Linux, Python. A story told as a case file.">
+  <meta name="theme-color" content="#040506">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23040506'/><path d='M22 32l20 18-20 18' fill='none' stroke='%233dff8f' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/><rect x='50' y='62' width='28' height='9' rx='2' fill='%233dff8f'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700;800&family=Chakra+Petch:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="ops.css">
 </head>
-<body>
-<dialog class="space-intro" aria-labelledby="intro-title" aria-describedby="intro-copy">
- <canvas id="flight-stars" aria-hidden="true"></canvas>
- <div class="cockpit" aria-hidden="true"><span>0xASAL // FLIGHT DECK</span><span>DESTINATION: HOME</span></div>
- <div class="intro-panel">
-  <p class="transmission"><span class="live-dot"></span> INCOMING TRANSMISSION / 001</p>
-  <div class="alien-scene" aria-hidden="true"><div class="alien-orbit"></div>
-   <svg viewBox="0 0 300 280" class="alien" fill="none"><defs><linearGradient id="alien-skin" x2="1" y2="1"><stop stop-color="#baffdf"/><stop offset="1" stop-color="#57b9bd"/></linearGradient></defs>
-    <ellipse cx="150" cy="259" rx="65" ry="9" fill="#ba8aff" opacity=".15"/>
-    <path d="M117 215L112 249M181 215L186 249" stroke="#c2a7ec" stroke-width="23" stroke-linecap="round"/>
-    <path d="M112 175L92 213" stroke="#c2a7ec" stroke-width="23" stroke-linecap="round"/>
-    <g class="alien-wave"><path d="M185 177Q214 185 226 143" stroke="#c2a7ec" stroke-width="22" stroke-linecap="round"/><path d="M225 144L216 123M227 141L229 116M231 145L243 128" stroke="#9af3d7" stroke-width="8" stroke-linecap="round"/></g>
-    <path d="M115 166Q150 156 185 166L199 221Q150 244 101 221Z" fill="#bda3e8" stroke="#e3d1ff" stroke-width="3"/>
-    <rect x="130" y="190" width="40" height="27" rx="7" fill="#29203e"/><circle cx="141" cy="203" r="4" fill="#92f6d5"/><path d="M152 201H161M152 207H158" stroke="#d9c1ff"/>
-    <circle cx="150" cy="106" r="76" fill="#b79fff" fill-opacity=".07" stroke="#d0baff" stroke-width="3"/>
-    <path d="M107 72Q150 41 193 72Q216 113 174 151Q150 174 126 151Q84 113 107 72" fill="url(#alien-skin)"/>
-    <g class="alien-eyes"><ellipse cx="126" cy="108" rx="12" ry="22" transform="rotate(-25 126 108)" fill="#11172b"/><ellipse cx="175" cy="108" rx="12" ry="22" transform="rotate(25 175 108)" fill="#11172b"/><circle cx="123" cy="100" r="3" fill="white"/><circle cx="173" cy="100" r="3" fill="white"/></g>
-    <path d="M140 140Q150 148 160 140" stroke="#26636a" stroke-width="3" stroke-linecap="round"/><path d="M100 63Q117 44 142 42" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"/>
-   </svg>
+<body class="is-intro">
+
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="fx" aria-hidden="true"><div class="fx__grain"></div><div class="fx__scan"></div><div class="fx__vig"></div><div class="fx__flash"></div></div>
+<div class="letterbox" aria-hidden="true"><i></i><i></i></div>
+<div class="reticle" aria-hidden="true"><span></span></div>
+
+<!-- =====================================================
+     INTRO — cold open
+     ===================================================== -->
+<section id="intro" aria-label="Intro sequence">
+  <div class="gate">
+    <p class="gate__warn mono"><span class="blink">▮</span> INCOMING CONNECTION · 0xA5A1</p>
+    <h1 class="gate__title glitch" data-text="THE SIGNAL">THE SIGNAL</h1>
+    <p class="gate__lead">A short story about one packet that shouldn't exist. <em>You're on shift tonight.</em></p>
+    <div class="gate__actions">
+      <button class="btn btn--solid" data-start="sound">▶ Begin with sound</button>
+      <button class="btn" data-start="silent">Begin silent</button>
+    </div>
+    <a href="#file" class="gate__skip mono" data-skip>Skip the story → open the file</a>
+    <p class="gate__note mono">INTERACTIVE · HEADPHONES RECOMMENDED · ~1 MIN</p>
   </div>
-  <p class="intro-coordinate">0xASAL / PERSONAL UNIVERSE</p>
-  <h2 id="intro-title">Greetings, <span class="gradient-text">Earthling!</span></h2>
-  <p id="intro-copy">You've just entered Asal's universe.<br>Where code meets curiosity and exploration never ends.</p>
-  <p class="intro-ready">Your seat is ready. Let's explore.</p>
-  <div class="intro-actions"><button class="button button-primary" id="enter-universe" autofocus>Enter the Universe ↗</button><button class="button button-ghost" id="skip-intro">Skip Intro</button></div>
-  <p class="intro-footnote">FLIGHT 0x01 · EARTH → ASAL'S UNIVERSE</p>
- </div>
- <div class="flight-scene" aria-hidden="true">
-  <div class="destination-ring"></div>
-  <svg class="spaceship" viewBox="0 0 280 340" fill="none"><defs><linearGradient id="hull" x2="1" y2="1"><stop stop-color="#faf2ff"/><stop offset=".45" stop-color="#b0a2e3"/><stop offset="1" stop-color="#493973"/></linearGradient><linearGradient id="engine" x2="0" y2="1"><stop stop-color="#edffff"/><stop offset=".25" stop-color="#85f3f0"/><stop offset="1" stop-color="#8b52ff" stop-opacity="0"/></linearGradient></defs>
-   <path class="engine-flame" d="M115 221Q140 405 165 221Z" fill="url(#engine)"/>
-   <path d="M117 105L32 239L108 216L140 242L172 216L248 239L163 105Z" fill="url(#hull)" stroke="#c7b7ff" stroke-width="2"/>
-   <path d="M140 22Q98 90 111 220L140 239L169 220Q182 90 140 22Z" fill="url(#hull)" stroke="#e9dcff" stroke-width="2"/>
-   <path d="M140 69Q122 100 125 133Q140 146 155 133Q158 100 140 69Z" fill="#12172d" stroke="#84eced" stroke-width="3"/>
-   <path d="M76 191L57 220M204 191L223 220" stroke="#91fff2" stroke-width="4" stroke-linecap="round"/>
-   <path d="M140 165V211" stroke="#715e9d" stroke-width="2"/>
-  </svg>
-  <p class="flight-message">NEXT STOP <strong>Asal's universe.</strong><span>CURIOUS MINDS WELCOME</span></p>
- </div>
- <button class="flight-skip" type="button">Skip flight ↗</button>
- <p class="flight-status" role="status" aria-live="polite"></p>
-</dialog>
-<div class="cosmic-field" aria-hidden="true"></div>
 
-  <div class="noise" aria-hidden="true"></div>
-  <div class="cursor-glow" aria-hidden="true"></div>
-  <header class="nav-wrap">
-    <a class="brand" href="#home" aria-label="Asal Baharlouie home"><span class="brand-mark">A<span>✳</span></span><span><span class="muted">0x</span>ASAL</span></a>
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a class="active" href="#home">Home</a><a href="#about">About</a><a href="#work">Work</a><a href="#explore">Explore</a><a href="#contact">Contact</a>
+  <div class="scene scene--boot"><pre class="bootlog" id="bootlog"></pre></div>
+
+  <div class="scene scene--stamp"><p class="stamp mono" id="stamp"></p></div>
+
+  <div class="scene scene--alert">
+    <div class="alertbox">
+      <div class="alertbox__head mono"><span>⚠ ANOMALY DETECTED</span><span>IDS · eth0</span></div>
+      <dl class="alertbox__body mono">
+        <div><dt>SRC</dt><dd>???.???.???.???</dd></div>
+        <div><dt>DST</dt><dd>you</dd></div>
+        <div><dt>PROTO</dt><dd>UNKNOWN</dd></div>
+        <div><dt>SIGNATURE</dt><dd class="red">NONE</dd></div>
+        <div><dt>PAYLOAD</dt><dd>4.2 KB · encrypted</dd></div>
+      </dl>
+    </div>
+    <div class="choice" id="choice" hidden>
+      <p class="choice__q mono">What do you do, analyst?</p>
+      <div class="choice__btns">
+        <button class="btn btn--solid" data-c="trace">▶ TRACE IT</button>
+        <button class="btn choice__ignore" data-c="ignore">IGNORE</button>
+      </div>
+      <p class="choice__msg mono" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="scene scene--trace">
+    <div class="trace__wrap">
+      <pre class="trace mono" id="trace"></pre>
+      <p class="hops__msg" id="hopsMsg" aria-live="polite"></p>
+      <div class="hops mono" id="hops"></div>
+    </div>
+  </div>
+
+  <div class="scene scene--decrypt">
+    <p class="decrypt__cmd mono" id="decryptCmd"></p>
+    <p class="decrypt__line" id="dec1"></p>
+    <p class="decrypt__line decrypt__line--big" id="dec2"></p>
+    <div class="brute" id="brute-box" hidden>
+      <div class="brute__bar"><i></i></div>
+      <p class="brute__hint mono" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="scene scene--title">
+    <p class="mono title__pre">CASE FILE 0xA5A1</p>
+    <h2 class="title__name glitch" data-text="ASAL BAHARLOUIE">ASAL BAHARLOUIE</h2>
+    <p class="mono title__post">STATUS: <span class="green">OPEN</span> · DECRYPTING DOSSIER<span class="dots"></span></p>
+  </div>
+
+  <p class="subs" id="subs" aria-live="polite"></p>
+  <button class="intro__skip mono" data-skip hidden>SKIP ⏭</button>
+</section>
+
+<!-- =====================================================
+     HUD
+     ===================================================== -->
+<header class="hud">
+  <a href="#file" class="hud__id mono"><span class="rec"></span> REC <b id="rec">00:00:00</b> <em>CASE 0xA5A1</em></a>
+  <nav class="hud__nav mono" aria-label="Chapters">
+    <a href="#subject"><i>01</i>Subject</a>
+    <a href="#origin"><i>02</i>Origin</a>
+    <a href="#arsenal"><i>03</i>Arsenal</a>
+    <a href="#operations"><i>04</i>Operations</a>
+    <a href="#shell"><i>05</i>Shell</a>
+    <a href="#declassified"><i>06</i>Résumé</a>
+  </nav>
+  <div class="hud__right mono">
+    <span class="hud__clock">UTC <b id="clock">00:00:00</b></span>
+    <button class="hud__sound" id="soundBtn" aria-pressed="false" title="Toggle sound">SND <b>OFF</b></button>
+  </div>
+</header>
+
+<ol class="rail mono" aria-hidden="true">
+  <li data-for="file">00</li><li data-for="subject">01</li><li data-for="origin">02</li><li data-for="arsenal">03</li>
+  <li data-for="operations">04</li><li data-for="shell">05</li><li data-for="declassified">06</li><li data-for="epilogue">∞</li>
+</ol>
+
+<main id="main">
+
+  <!-- 00 · OPENING -->
+  <section class="opening" id="file" data-chapter>
+    <div class="opening__meta mono rv">
+      <span>CASE FILE 0xA5A1</span><span>CLASSIFICATION: <b class="red">EYES ONLY</b></span><span>STATUS: <b class="green">OPEN</b></span>
+    </div>
+    <p class="opening__pre mono rv">// the packet carried one name</p>
+    <h1 class="opening__name">
+      <span class="glitch scramble" data-text="ASAL">ASAL</span>
+      <span class="glitch scramble outline" data-text="BAHARLOUIE">BAHARLOUIE</span>
+    </h1>
+    <p class="opening__role rv">Aspiring cybersecurity professional. <br class="br">Networking · Linux · Python — <span class="green">learning how systems work, and how to secure them.</span></p>
+    <div class="opening__cta rv">
+      <a href="#subject" class="btn btn--solid">Follow the trace ↓</a>
+      <a href="#declassified" class="btn">Jump to résumé</a>
+    </div>
+    <div class="opening__scroll mono"><span></span>SCROLL TO CONTINUE THE INVESTIGATION</div>
+  </section>
+
+  <!-- 01 · THE SUBJECT -->
+  <section class="chapter" id="subject" data-chapter>
+    <header class="card">
+      <p class="card__no mono">CHAPTER 01</p>
+      <h2 class="card__title scramble">THE SUBJECT</h2>
+      <p class="narr rv">“The packet wasn't carrying a weapon. It was carrying a signature.”</p>
+    </header>
+
+    <div class="wrap dossier">
+      <div class="dossier__photo rv" data-tilt="8">
+        <div class="ident" id="ident" aria-hidden="true"></div>
+        <div class="dossier__scan"></div>
+        <p class="mono dossier__cap">SUBJECT · 0xA5A1 <span class="green">● MATCH 99.7%</span></p>
+      </div>
+
+      <div class="dossier__file rv">
+        <p class="mono dossier__tag">PERSONNEL RECORD — <span class="red">DO NOT DISTRIBUTE</span></p>
+        <dl class="fields mono">
+          <div><dt>NAME</dt><dd>Asal Baharlouie</dd></div>
+          <div><dt>ALIAS</dt><dd>0xASAL</dd></div>
+          <div><dt>ROLE</dt><dd>Aspiring cybersecurity professional</dd></div>
+          <div><dt>FOCUS</dt><dd>Network security</dd></div>
+          <div><dt>STACK</dt><dd>Python · Linux · Docker</dd></div>
+          <div><dt>THREAT LEVEL</dt><dd><span class="redact">Dangerously curious</span></dd></div>
+          <div><dt>STATUS</dt><dd class="green">Becoming.</dd></div>
+        </dl>
+        <div class="notes">
+          <p class="mono notes__h">// FIELD NOTES</p>
+          <p>Hey, I'm Asal — an aspiring cybersecurity professional with a foundation in
+            <span class="redact">networking, Linux and Python</span>. I started with networking courses, then studied
+            <span class="redact">LPIC-1</span> and learned Python. I've built REST APIs, deployed applications to a server with
+            <span class="redact">Docker, Nginx and SSH</span>, automated CI/CD with GitHub Actions, and inspected network traffic in
+            <span class="redact">Wireshark</span>.</p>
+          <p>Now I'm charting a course through <span class="redact">network security</span> — one hands-on project at a time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · THE ORIGIN -->
+  <section class="chapter" id="origin" data-chapter>
+    <header class="card">
+      <p class="card__no mono">CHAPTER 02</p>
+      <h2 class="card__title scramble">THE ORIGIN</h2>
+      <p class="narr rv">“Nobody starts as root. We pulled her logs to see how she got here.”</p>
+    </header>
+
+    <div class="wrap">
+      <div class="logfile rv">
+        <div class="win__bar mono"><i></i><i></i><i></i><span>/var/log/asal/journey.log — tail -f</span></div>
+        <ol class="log mono">
+          <li class="rv"><time>T+01</time><b>[ OK ]</b><strong>Networking</strong><span>Building a foundation in computer networks.</span></li>
+          <li class="rv"><time>T+02</time><b>[ OK ]</b><strong>Linux / LPIC-1</strong><span>Working with Linux systems and the command line.</span></li>
+          <li class="rv"><time>T+03</time><b>[ OK ]</b><strong>Python &amp; REST APIs</strong><span>Turning concepts into practical projects.</span></li>
+          <li class="rv"><time>T+04</time><b>[ OK ]</b><strong>DevOps / CI/CD</strong><span>Deploying and automating UserCraft.</span></li>
+          <li class="rv log__now"><time>NOW</time><b>[ .. ]</b><strong>Network security</strong><span>Exploring traffic analysis with Wireshark — in progress<span class="blink">▮</span></span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · THE ARSENAL -->
+  <section class="chapter" id="arsenal" data-chapter>
+    <header class="card">
+      <p class="card__no mono">CHAPTER 03</p>
+      <h2 class="card__title scramble">THE ARSENAL</h2>
+      <p class="narr rv">“We scanned her machine. Every open port told us something.”</p>
+    </header>
+
+    <div class="wrap arsenal">
+      <div class="win rv" data-tilt="3">
+        <div class="win__bar mono"><i></i><i></i><i></i><span>analyst@soc: ~</span></div>
+        <pre class="nmap mono" id="nmap" data-type>
+<span class="g">$</span> nmap -sV --script=curiosity 0xasal.local
+Starting Nmap at <span id="nmapDate">--</span>
+Nmap scan report for 0xasal.local
+PORT      STATE     SERVICE        VERSION
+22/tcp    <span class="g">open</span>      ssh            Linux · LPIC-1 · command line
+80/tcp    <span class="g">open</span>      python         Python 3 · Flask · REST APIs · pytest
+443/tcp   <span class="g">open</span>      nginx          Nginx · SSH · server deployment
+2375/tcp  <span class="g">open</span>      docker         Docker · Compose · Gunicorn
+8080/tcp  <span class="g">open</span>      ci-cd          GitHub Actions · build ▸ test ▸ deploy
+9001/tcp  <span class="g">open</span>      wireshark      Packet capture · traffic analysis
+31337/tcp <span class="a">filtered</span>  net-security   <span class="a">[ in progress — learning daily ]</span>
+
+Service detection performed. 1 host up. <span class="g">Subject is very much alive.</span></pre>
+      </div>
+
+      <div class="arsenal__side">
+        <ul class="mods mono rv">
+          <li data-v="70"><span>python</span><i><b></b></i></li>
+          <li data-v="70"><span>linux / lpic-1</span><i><b></b></i></li>
+          <li data-v="65"><span>networking</span><i><b></b></i></li>
+          <li data-v="60"><span>docker · nginx · ssh</span><i><b></b></i></li>
+          <li data-v="60"><span>github actions</span><i><b></b></i></li>
+          <li data-v="55"><span>wireshark</span><i><b></b></i></li>
+          <li data-v="35" class="is-loading"><span>network security</span><i><b></b></i></li>
+        </ul>
+
+        <div class="cap rv">
+          <div class="cap__head mono"><span><span class="rec"></span> LIVE CAPTURE · eth0</span><span><b id="pk">0</b> packets</span></div>
+          <div class="cap__cols mono"><span>No.</span><span>Source</span><span>Destination</span><span>Proto</span><span>Info</span></div>
+          <div class="cap__rows mono" id="capRows"></div>
+          <p class="cap__foot mono">// decorative capture — a nod to many hours in Wireshark</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · THE OPERATIONS -->
+  <section class="chapter" id="operations" data-chapter>
+    <header class="card">
+      <p class="card__no mono">CHAPTER 04</p>
+      <h2 class="card__title scramble">THE OPERATIONS</h2>
+      <p class="narr rv">“She didn't just study systems. She built them, shipped them, and kept them running.”</p>
+      <p class="card__hint mono rv">▸ click a file below to open it</p>
+    </header>
+
+    <div class="wrap">
+      <div class="vault-teaser rv">
+        <div class="vault-teaser__head mono">
+          <span><span class="rec"></span> OPERATIONS VAULT · SECTOR 04</span>
+          <span>4 FILES · 1 CLASSIFIED</span>
+        </div>
+        <p class="vault-hint mono"><span class="vault-hint__ico">▸</span> <b>Click any project</b> to open its full briefing — architecture, live replay &amp; endpoints.</p>
+        <ol class="vlist">
+          <li><a class="vrow" href="#op-01" data-go="op-01">
+            <span class="vrow__no mono">OP-01</span>
+            <span class="vrow__name glitch" data-text="UserCraft">UserCraft</span>
+            <span class="vrow__kind mono">Flask API · Docker · CI/CD → live server</span>
+            <span class="vrow__st mono g">● DEPLOYED</span>
+            <span class="vrow__go"><em>OPEN</em> ↗</span></a></li>
+          <li><a class="vrow" href="#op-02" data-go="op-02">
+            <span class="vrow__no mono">OP-02</span>
+            <span class="vrow__name glitch" data-text="SlotSentry">SlotSentry</span>
+            <span class="vrow__kind mono">REST API · 5 endpoints · Ruff-clean</span>
+            <span class="vrow__st mono a">● ACTIVE</span>
+            <span class="vrow__go"><em>OPEN</em> ↗</span></a></li>
+          <li><a class="vrow" href="#op-03" data-go="op-03">
+            <span class="vrow__no mono">OP-03</span>
+            <span class="vrow__name glitch" data-text="Scrapezilla">Scrapezilla</span>
+            <span class="vrow__kind mono">Scraper · background worker · live dashboard</span>
+            <span class="vrow__st mono g">● COMPLETE</span>
+            <span class="vrow__go"><em>OPEN</em> ↗</span></a></li>
+          <li><a class="vrow vrow--locked" href="#op-04" data-go="op-04">
+            <span class="vrow__no mono">OP-04</span>
+            <span class="vrow__name"><span class="r">████████</span></span>
+            <span class="vrow__kind mono">Network security · clearance pending</span>
+            <span class="vrow__st mono r">● CLASSIFIED</span>
+            <span class="vrow__go"><em>TRY</em> 🔒</span></a></li>
+        </ol>
+        <a class="vault-cta" href="#op-01" data-go="op-01">
+          <span class="mono">// full briefings · architecture · live replays</span>
+          <b>ENTER THE VAULT</b><i>→</i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · THE SHELL -->
+  <section class="chapter" id="shell" data-chapter>
+    <header class="card">
+      <p class="card__no mono">CHAPTER 05</p>
+      <h2 class="card__title scramble">THE SHELL</h2>
+      <p class="narr rv">“We had one move left: open a shell and ask her directly.”</p>
+    </header>
+
+    <div class="wrap">
+      <div class="win term rv" id="term" data-tilt="2">
+        <div class="win__bar mono"><i></i><i></i><i></i><span>ssh guest@0xasal — 443</span></div>
+        <div class="term__out mono" id="termOut" aria-live="polite">
+          <p class="t-dim">Connection established · AES-256-GCM · fingerprint 0xA5A1:B4HA:R10U</p>
+          <p>Welcome, guest. You've been tracing me for a while — go ahead, ask.</p>
+          <p>Type <b>help</b> to list commands.</p>
+        </div>
+        <form class="term__in mono" id="termForm" autocomplete="off">
+          <label for="termInput">guest@0xasal:~$</label>
+          <input id="termInput" spellcheck="false" autocapitalize="off" aria-label="Terminal input">
+        </form>
+        <div class="term__chips mono">
+          <button data-cmd="whoami">whoami</button><button data-cmd="skills">skills</button><button data-cmd="projects">projects</button>
+          <button data-cmd="nmap asal">nmap asal</button><button data-cmd="cat resume.txt">cat resume.txt</button><button data-cmd="sudo hire asal">sudo hire asal</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · DECLASSIFIED (résumé) -->
+  <section class="chapter" id="declassified" data-chapter>
+    <header class="card">
+      <p class="card__no mono">CHAPTER 06</p>
+      <h2 class="card__title scramble">DECLASSIFIED</h2>
+      <p class="narr rv">“The investigation is closed. This is everything we found.”</p>
+    </header>
+
+    <div class="wrap">
+      <article class="resume rv" id="resume" data-tilt="1.5">
+        <div class="resume__stamp mono" aria-hidden="true">DECLASSIFIED</div>
+        <header class="resume__head">
+          <div>
+            <p class="mono resume__file">FILE 0xA5A1 · RÉSUMÉ</p>
+            <h3 class="resume__name">Asal Baharlouie</h3>
+            <p class="resume__role">Aspiring Cybersecurity Professional · Network Security</p>
+          </div>
+          <ul class="resume__contact mono">
+            <li><a href="mailto:asalbaharlouie@gmail.com">asalbaharlouie@gmail.com</a></li>
+            <li><a href="https://github.com/asalbaharlouie" target="_blank" rel="noopener">github.com/asalbaharlouie</a></li>
+            <li><a href="https://www.linkedin.com/in/asal-baharlouie-70854834b/" target="_blank" rel="noopener">linkedin.com/in/asal-baharlouie</a></li>
+            <li><a href="https://asalbaharlouie.ir">asalbaharlouie.ir</a></li>
+          </ul>
+        </header>
+
+        <div class="resume__grid">
+          <section class="resume__block resume__block--wide">
+            <h4 class="mono">// SUMMARY</h4>
+            <p>Aspiring cybersecurity professional with a foundation in networking, Linux and Python. Hands-on experience building REST APIs, containerising and deploying applications to a Linux server with Docker, Nginx and SSH, automating CI/CD with GitHub Actions, and inspecting network traffic with Wireshark. Currently focused on network security.</p>
+          </section>
+
+          <section class="resume__block resume__block--wide">
+            <h4 class="mono">// PROJECTS</h4>
+            <div class="rproj">
+              <p><b>UserCraft</b> <span class="mono">Flask · Docker · Gunicorn · pytest · GitHub Actions</span></p>
+              <p>REST API with full CRUD for user records (passwords never exposed). CI/CD pipeline builds, tests, publishes to Docker Hub and deploys to a remote Linux server.</p>
+            </div>
+            <div class="rproj">
+              <p><b>SlotSentry</b> <span class="mono">Flask · REST · Postman · Ruff</span></p>
+              <p>REST API for creating and managing appointment-watch requests — full CRUD with in-memory storage, tested with Postman and linted with Ruff.</p>
+            </div>
+            <div class="rproj">
+              <p><b>Scrapezilla</b> <span class="mono">requests · pandas · Flask · pytest</span></p>
+              <p>Python scraper with an interactive Flask dashboard for collecting Digikala product data, live progress and CSV export; tested with pytest and GitHub Actions.</p>
+            </div>
+          </section>
+
+          <section class="resume__block">
+            <h4 class="mono">// SKILLS</h4>
+            <dl class="rskills">
+              <dt>Languages</dt><dd>Python</dd>
+              <dt>Systems</dt><dd>Linux (LPIC-1 studies), command line</dd>
+              <dt>Networking</dt><dd>Computer networks, Wireshark traffic analysis</dd>
+              <dt>DevOps</dt><dd>Docker, Docker Compose, Nginx, SSH, Gunicorn, GitHub Actions</dd>
+              <dt>Backend</dt><dd>Flask, REST APIs, pytest, Postman, Ruff</dd>
+              <dt>Focus</dt><dd>Network security</dd>
+            </dl>
+          </section>
+
+          <section class="resume__block">
+            <h4 class="mono">// LEARNING PATH</h4>
+            <ol class="rpath">
+              <li><b>Networking</b> — foundations of computer networks</li>
+              <li><b>Linux / LPIC-1</b> — systems and the command line</li>
+              <li><b>Python &amp; REST APIs</b> — practical projects</li>
+              <li><b>DevOps / CI/CD</b> — deploying and automating UserCraft</li>
+              <li><b>Network security</b> — traffic analysis, in progress</li>
+            </ol>
+          </section>
+        </div>
+
+        <footer class="resume__foot mono">
+          <button class="btn btn--solid" id="printBtn">⎙ Print / save as PDF</button>
+          <a class="btn" href="mailto:asalbaharlouie@gmail.com?subject=Hello%20Asal">✉ Contact Asal</a>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <!-- EPILOGUE -->
+  <section class="epilogue" id="epilogue" data-chapter>
+    <p class="narr narr--big rv">“The packet was never a threat.”</p>
+    <p class="epilogue__line glitch scramble" data-text="IT WAS AN INVITATION.">IT WAS AN INVITATION.</p>
+
+    <div class="channel rv">
+      <p class="mono channel__h">$ open-channel --to asal <span class="blink">▮</span></p>
+      <div class="channel__links">
+        <a href="mailto:asalbaharlouie@gmail.com?subject=Hello%20Asal"><i class="mono">01</i>Email<span>↗</span></a>
+        <a href="https://github.com/asalbaharlouie" target="_blank" rel="noopener"><i class="mono">02</i>GitHub<span>↗</span></a>
+        <a href="https://www.linkedin.com/in/asal-baharlouie-70854834b/" target="_blank" rel="noopener"><i class="mono">03</i>LinkedIn<span>↗</span></a>
+        <a href="https://x.com/AsalBaharlouie" target="_blank" rel="noopener"><i class="mono">04</i>X<span>↗</span></a>
+      </div>
+    </div>
+
+    <div class="credits mono rv">
+      <p>WRITTEN, BUILT &amp; SECURED BY</p>
+      <p class="credits__name">ASAL BAHARLOUIE</p>
+      <p>WITH PYTHON · LINUX · CURIOSITY</p>
+      <p class="credits__tbc">TO BE CONTINUED<span class="blink">_</span></p>
+      <div class="credits__btns">
+        <button class="btn" id="replayBtn">↻ Replay the story</button>
+        <a class="btn" href="#file">↑ Back to top</a>
+      </div>
+      <p class="credits__copy">© <span id="year">2026</span> ASAL BAHARLOUIE</p>
+    </div>
+  </section>
+</main>
+
+<!-- =====================================================
+     OPERATION BRIEFINGS — full-screen overlay inside the case file
+     ===================================================== -->
+<div class="brief" id="brief" role="dialog" aria-modal="true" aria-label="Operation briefing" aria-hidden="true">
+  <div class="brief__bar mono">
+    <button class="brief__back" id="briefBack"><span>←</span> Back to the story</button>
+    <p class="brief__id"><span class="rec"></span> VAULT <em id="briefName">· OP-01</em></p>
+    <nav class="brief__tabs" aria-label="Operations">
+      <button data-go="op-01"><i>01</i>UserCraft</button>
+      <button data-go="op-02"><i>02</i>SlotSentry</button>
+      <button data-go="op-03"><i>03</i>Scrapezilla</button>
+      <button data-go="op-04" class="is-red"><i>04</i>████</button>
     </nav>
-    <a class="nav-cta" href="#contact">Let's connect <span>↗</span></a>
-  </header>
-
-  <main>
-    <section class="hero section-shell" id="home">
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="orb orb-one" aria-hidden="true"></div><div class="orb orb-two" aria-hidden="true"></div>
-      <div class="hero-copy reveal">
-        <p class="eyebrow"><span class="live-dot"></span> LEARNING • BUILDING • SECURING</p>
-        <h1>Asal<br><span class="gradient-text">Baharlouie</span><span class="hero-period">.</span></h1>
-        <p class="hero-subtitle"><span class="typing" data-words="Network Security.|Python Developer.|Cybersecurity Learner.">Network Security.</span><span class="typing-caret">▍</span></p>
-        <p class="hero-description">Exploring network security through hands-on projects.<br>Learning continuously. Building with Python and Linux.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#work">Explore my projects <span>↘</span></a><a class="button button-ghost" href="#about">A little about me <span>↗</span></a></div>
-        <div class="social-row"><span>FIND ME ONLINE</span><a href="https://github.com/asalbaharlouie" aria-label="GitHub profile">GH ↗</a><a href="https://www.linkedin.com/in/asal-baharlouie-70854834b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">IN ↗</a><a href="https://x.com/AsalBaharlouie" target="_blank" rel="noopener noreferrer" aria-label="X profile">X ↗</a><a href="mailto:asalbaharlouie@gmail.com" aria-label="Email Asal">MAIL ↗</a></div>
+    <div class="brief__ctl">
+      <button id="briefPrev" aria-label="Previous operation">←</button>
+      <button id="briefNext" aria-label="Next operation">→</button>
+      <button id="briefClose" class="brief__close">✕ CLOSE <span>ESC</span></button>
+    </div>
+  </div>
+  <div class="brief__prog"><b id="briefProg"></b></div>
+  <div class="brief__scroll" id="briefScroll">
+  <!-- ============ OP-01 · USERCRAFT ============ -->
+  <section class="opx" id="op-01" data-op data-shape="cube">
+    <div class="opx__bgword" aria-hidden="true">USERCRAFT</div>
+    <div class="opx__hero">
+      <div class="opx__brief">
+        <p class="mono opx__tag">OPERATION 01 / 04 <span>· CODENAME</span></p>
+        <h2 class="opx__name glitch scramble" data-text="UserCraft">UserCraft</h2>
+        <p class="mono opx__status"><span class="g">● DEPLOYED</span> · PYTHON / REST API / DEVOPS</p>
+        <p class="opx__obj"><span class="mono">OBJECTIVE</span>Build a user-management API that keeps secrets secret — then ship it automatically, from a single <code>git push</code> to a live Linux server.</p>
+        <dl class="stats">
+          <div><dt class="mono">CRUD endpoints</dt><dd data-count="4">0</dd></div>
+          <div><dt class="mono">passwords exposed</dt><dd data-count="0" class="g">0</dd></div>
+          <div><dt class="mono">pipeline stages</dt><dd data-count="4">0</dd></div>
+          <div><dt class="mono">commands to deploy</dt><dd data-count="1">0</dd></div>
+        </dl>
+        <ul class="loadout mono"><li>Python 3.14</li><li>Flask</li><li>Gunicorn</li><li>Docker</li><li>Compose</li><li>Docker Hub</li><li>GitHub Actions</li><li>pytest</li><li>uv</li><li>Ubuntu</li></ul>
+        <a class="repo" href="https://github.com/asalbaharlouie/UserCraft" target="_blank" rel="noopener"><span class="mono">$ git clone</span> github.com/asalbaharlouie/UserCraft <i>↗</i></a>
       </div>
-      <div class="hero-art reveal" aria-label="Abstract neon orbital artwork">
-        <div class="art-label label-top"><span>FIG. 001</span><span>SECURITY JOURNEY</span></div>
-        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
-        <div class="planet"><div class="planet-shine"></div><div class="planet-ring"></div></div>
-        <div class="spark spark-a">✳</div><div class="spark spark-b">✦</div><div class="spark spark-c">+</div>
-        <div class="floating-card card-code"><span class="card-dot"></span> build.py <span class="card-lines">const focus = <b>"security"</b>;</span><span class="card-lines">keepLearning(∞);</span></div>
-        <div class="floating-card card-status"><span class="status-icon">↗</span><span><small>STATUS</small><b>Becoming.</b></span></div>
-        <div class="art-caption">CURIOUS ABOUT HOW SYSTEMS WORK <span>✳</span></div>
+      <figure class="opx__model" data-tilt="10">
+        <pre class="ascii" aria-hidden="true"></pre>
+        <figcaption class="mono">MODEL · CONTAINER <span>// rotating</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="opx__grid">
+      <div class="panel panel--wide flow" data-tilt="1.5">
+        <p class="panel__h mono"><span>// DEPLOY PATH</span><span>git push → production</span></p>
+        <div class="flow__stage" data-flow='[["DEV","git push"],["GITHUB","main branch"],["ACTIONS","pytest"],["BUILD","docker image"],["DOCKER HUB","push image"],["SSH","ubuntu server"],["COMPOSE","pull + up"],["GUNICORN","wsgi"],["FLASK","api live"]]'></div>
       </div>
-      <a class="scroll-cue" href="#about"><span></span> SCROLL TO DISCOVER</a>
-    </section>
-
-    <section class="about section-shell section-pad" id="about">
-      <div class="section-kicker reveal"><span>01 / THE PERSON BEHIND THE CODE</span><span>ABOUT ME ↘</span></div>
-      <div class="about-layout">
-        <h2 class="section-heading reveal">Learning how systems work.<br><span class="gradient-text">And how to secure them.</span></h2>
-        <div class="about-copy reveal"><p class="large-copy">Hey, I'm Asal — an aspiring cybersecurity professional with a foundation in networking, Linux and Python.</p><p>I started with networking courses, then studied LPIC-1 and learned Python. I have built REST APIs, deployed applications to a server with Docker, Nginx and SSH, automated CI/CD with GitHub Actions, and inspected network traffic in Wireshark. I am continuing to learn network security through practical projects.</p><a class="text-link" href="#work">See what I am building <span>↗</span></a></div>
+      <div class="panel replay" data-tilt="2">
+        <p class="panel__h mono"><span>// SESSION REPLAY</span><button class="replay__btn">↻ replay</button></p>
+        <pre class="replay__out mono" data-script="usercraft"></pre>
       </div>
-      <div class="values-grid">
-        <article class="value-card reveal"><span class="value-num">01</span><span class="value-icon">✳</span><h3>Networking foundations</h3><p>Studied computer networking and explored traffic analysis with Wireshark.</p></article>
-        <article class="value-card reveal"><span class="value-num">02</span><span class="value-icon">⌘</span><h3>Build and deploy</h3><p>Python APIs, Linux, Docker, Nginx, SSH and automated CI/CD workflows.</p></article>
-        <article class="value-card reveal"><span class="value-num">03</span><span class="value-icon">∞</span><h3>Security in progress</h3><p>Building on LPIC-1 studies while developing hands-on cybersecurity skills.</p></article>
+      <div class="panel" data-tilt="2">
+        <p class="panel__h mono"><span>// ENDPOINT MAP</span><span>:8000</span></p>
+        <ul class="eps mono">
+          <li><b class="m m--post">POST</b><code>/users</code><span>create a user</span><em>200 · 400</em></li>
+          <li><b class="m m--get">GET</b><code>/&lt;id&gt;</code><span>read — password stripped</span><em>200 · 404</em></li>
+          <li><b class="m m--put">PUT</b><code>/&lt;id&gt;</code><span>full or partial update</span><em>200 · 404</em></li>
+          <li><b class="m m--del">DELETE</b><code>/&lt;id&gt;</code><span>remove a user</span><em>200 · 404</em></li>
+        </ul>
+        <p class="panel__h mono panel__h--sub"><span>// MISSION LOG</span></p>
+        <ul class="mlog mono">
+          <li>REST conventions + proper HTTP status codes</li>
+          <li>passwords never returned in any response</li>
+          <li>Dockerized, served by Gunicorn</li>
+          <li>CI: tests run automatically with pytest</li>
+          <li>CD: build → Docker Hub → SSH deploy via Compose</li>
+        </ul>
       </div>
-    </section>
+    </div>
+      <a class="brief__next" href="#op-02" data-go="op-02"><span class="mono">NEXT OPERATION</span><b>SlotSentry</b><i>→</i></a>
+  </section>
 
-    <section class="work section-shell section-pad" id="work">
-      <div class="section-kicker reveal"><span>02 / SELECTED PROJECTS</span><span>THE WORKSHOP ↘</span></div>
-      <div class="work-heading reveal"><h2 class="section-heading">Projects, built with<br><span class="gradient-text">curiosity and code.</span></h2><p>Selected Python projects from my GitHub, including APIs, deployment automation and web data collection.</p></div>
-      <div class="project-grid">
-        <a class="project-card project-large reveal" href="https://github.com/asalbaharlouie/UserCraft"><div class="project-visual visual-one"><div class="visual-window"><div class="window-bar"><i></i><i></i><i></i><span>usercraft.api</span></div><div class="window-content"><span class="mini-eyebrow">PYTHON / REST API</span><strong>Build<br>and deploy<span>.</span></strong><div class="mini-button">View on GitHub ↗</div></div></div><div class="visual-star star-one">✳</div><div class="visual-star star-two">✦</div></div><div class="project-meta"><div><span class="project-type">FLASK / DOCKER / CI/CD</span><h3>UserCraft <span>↗</span></h3></div><span class="project-index">01</span></div></a>
-        <a class="project-card reveal" href="https://github.com/asalbaharlouie/SlotSentry"><div class="project-visual visual-two"><div class="wave wave-one"></div><div class="wave wave-two"></div><div class="wave wave-three"></div><span class="visual-word">TRACK<br>THE SLOTS.</span><span class="visual-tag">API / availability / automation</span></div><div class="project-meta"><div><span class="project-type">PYTHON / API / AUTOMATION</span><h3>SlotSentry <span>↗</span></h3></div><span class="project-index">02</span></div></a>
-        <a class="project-card reveal" href="https://github.com/asalbaharlouie/Scrapezilla"><div class="project-visual visual-three"><div class="glass-shape"></div><div class="glass-shape shape-two"></div><div class="glass-shape shape-three"></div><span class="visual-three-label">DATA<br>FROM<br>THE WEB.</span></div><div class="project-meta"><div><span class="project-type">PYTHON / WEB SCRAPING</span><h3>Scrapezilla <span>↗</span></h3></div><span class="project-index">03</span></div></a>
+  <!-- ============ OP-02 · SLOTSENTRY ============ -->
+  <section class="opx opx--amber" id="op-02" data-op data-shape="torus">
+    <div class="opx__bgword" aria-hidden="true">SLOTSENTRY</div>
+    <div class="opx__hero">
+      <div class="opx__brief">
+        <p class="mono opx__tag">OPERATION 02 / 04 <span>· CODENAME</span></p>
+        <h2 class="opx__name glitch scramble" data-text="SlotSentry">SlotSentry</h2>
+        <p class="mono opx__status"><span class="a">● ACTIVE</span> · PYTHON / REST API</p>
+        <p class="opx__obj"><span class="mono">OBJECTIVE</span>Stand watch over appointment slots. A clean REST API to create, pause and manage watch requests — every edge case answered with the right status code.</p>
+        <dl class="stats">
+          <div><dt class="mono">endpoints</dt><dd data-count="5">0</dd></div>
+          <div><dt class="mono">status codes handled</dt><dd data-count="5">0</dd></div>
+          <div><dt class="mono">Postman scenarios</dt><dd data-count="8">0</dd></div>
+          <div><dt class="mono">lint errors (ruff)</dt><dd data-count="0" class="g">0</dd></div>
+        </dl>
+        <ul class="loadout mono"><li>Python</li><li>Flask</li><li>REST</li><li>JSON</li><li>Postman</li><li>Ruff</li></ul>
+        <a class="repo" href="https://github.com/asalbaharlouie/SlotSentry" target="_blank" rel="noopener"><span class="mono">$ git clone</span> github.com/asalbaharlouie/SlotSentry <i>↗</i></a>
       </div>
-      <p class="project-note"><span class="live-dot"></span> MORE PRACTICE AND SECURITY PROJECTS ARE ON THE WAY.</p>
-    </section>
+      <figure class="opx__model" data-tilt="10">
+        <pre class="ascii" aria-hidden="true"></pre>
+        <figcaption class="mono">MODEL · WATCH RING <span>// rotating</span></figcaption>
+      </figure>
+    </div>
 
-
-    <section class="extras section-shell section-pad" id="explore">
-      <div class="section-kicker reveal"><span>03 / UNDER THE HOOD</span><span>THE TECHNICAL SIDE ↘</span></div>
-      <h2 class="section-heading reveal extras-title">From packets to <span class="gradient-text">pipelines.</span></h2>
-      <div class="extras-grid">
-        <article class="extra-card reveal"><span class="extra-label">01 / LEARNING JOURNEY</span><h3>Always learning, always building.</h3><ol class="journey"><li><strong>Networking</strong><span>Building a foundation in computer networks</span></li><li><strong>Linux / LPIC-1 studies</strong><span>Working with Linux systems and the command line</span></li><li><strong>Python & REST APIs</strong><span>Turning concepts into practical projects</span></li><li><strong>DevOps / CI/CD</strong><span>Deploying and automating UserCraft</span></li><li><strong>Network security</strong><span>Exploring traffic analysis with Wireshark</span></li></ol></article>
-        <article class="extra-card reveal"><span class="extra-label">02 / INTERACTIVE TERMINAL</span><h3>Get to know me, terminal-style.</h3><div class="terminal" aria-label="Interactive portfolio terminal"><div class="terminal-head"><span class="terminal-dots">● ● ●</span> asal@portfolio:~</div><div class="terminal-output" id="terminal-output" aria-live="polite"><div>Welcome to 0xASAL — type <b>help</b> to begin.</div></div><form id="terminal-form" autocomplete="off"><label for="terminal-command">asal@portfolio:~$</label><input id="terminal-command" name="command" aria-label="Terminal command" placeholder="help" maxlength="80" spellcheck="false"><button type="submit" aria-label="Run command">↵</button></form></div><p class="extra-hint">Try: help · whoami · skills · projects · contact · clear</p></article>
+    <div class="opx__grid">
+      <div class="panel panel--wide flow" data-tilt="1.5">
+        <p class="panel__h mono"><span>// REQUEST LIFECYCLE</span><span>client → memory → client</span></p>
+        <div class="flow__stage" data-flow='[["CLIENT","postman"],["ROUTER","flask"],["VALIDATE","400 if missing"],["LOOKUP","404 if absent"],["MEMORY","python dict"],["RESPONSE","200 · 201 · 204"]]'></div>
       </div>
-      <article class="extra-card architecture reveal"><span class="extra-label">03 / FEATURED PROJECT DEEP DIVE</span><div class="architecture-heading"><div><h3>Scrapezilla — from web data to insights</h3><p>A Python scraper with an interactive Flask dashboard for collecting Digikala product data. Choose a category, brand and page count, monitor background scraping progress, and save results to CSV.</p></div><a class="text-link" href="https://github.com/asalbaharlouie/Scrapezilla" target="_blank" rel="noopener noreferrer">Explore repository ↗</a></div><div class="architecture-flow" aria-label="Scrapezilla workflow: configure category, brand and pages in the dashboard, validate inputs with Flask, collect Digikala products in a background worker, then save CSV and display results"><span>Dashboard / Settings</span><i aria-hidden="true">→</i><span>Flask / Validation</span><i aria-hidden="true">→</i><span>Worker / Digikala Data</span><i aria-hidden="true">→</i><span>CSV / Results</span></div><p class="extra-hint">Live progress tracking · Requests &amp; Pandas · Automated tests with Pytest and GitHub Actions</p></article>
-    </section>
+      <div class="panel replay" data-tilt="2">
+        <p class="panel__h mono"><span>// SESSION REPLAY</span><button class="replay__btn">↻ replay</button></p>
+        <pre class="replay__out mono" data-script="slotsentry"></pre>
+      </div>
+      <div class="panel" data-tilt="2">
+        <p class="panel__h mono"><span>// ENDPOINT MAP</span><span>/watches</span></p>
+        <ul class="eps mono">
+          <li><b class="m m--post">POST</b><code>/watches</code><span>create a watch</span><em>201 · 400</em></li>
+          <li><b class="m m--get">GET</b><code>/watches</code><span>list all watches</span><em>200</em></li>
+          <li><b class="m m--get">GET</b><code>/watches/&lt;id&gt;</code><span>one watch</span><em>200 · 404</em></li>
+          <li><b class="m m--put">PATCH</b><code>/watches/&lt;id&gt;</code><span>pause / edit fields</span><em>200 · 404</em></li>
+          <li><b class="m m--del">DELETE</b><code>/watches/&lt;id&gt;</code><span>remove a watch</span><em>204 · 404</em></li>
+        </ul>
+        <p class="panel__h mono panel__h--sub"><span>// MISSION LOG</span></p>
+        <ul class="mlog mono">
+          <li>full CRUD with partial updates (PATCH)</li>
+          <li>missing fields → 400, unknown ids → 404</li>
+          <li>in-memory storage — no database needed yet</li>
+          <li>every scenario tested in Postman</li>
+          <li>linted clean with Ruff</li>
+        </ul>
+      </div>
+    </div>
+      <a class="brief__next" href="#op-03" data-go="op-03"><span class="mono">NEXT OPERATION</span><b>Scrapezilla</b><i>→</i></a>
+  </section>
 
-    <section class="contact section-shell section-pad" id="contact">
-      <div class="contact-panel reveal"><div class="contact-glow"></div><div class="section-kicker"><span>04 / GET IN TOUCH</span><span>OPEN CHANNEL ↗</span></div><p class="eyebrow">GOOD THINGS START SOMEWHERE</p><h2>Want to connect?<br><span class="gradient-text">Let’s collaborate.</span></h2><p class="contact-copy">Questions, ideas or opportunities? Reach out by email or connect with me on LinkedIn, X and GitHub.</p><div class="contact-actions"><a class="button button-primary" href="mailto:asalbaharlouie@gmail.com?subject=Hello%20Asal">Send an email <span>↗</span></a><a class="button button-ghost" href="https://www.linkedin.com/in/asal-baharlouie-70854834b/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="button button-ghost" href="https://x.com/AsalBaharlouie" target="_blank" rel="noopener noreferrer">X ↗</a><a class="button button-ghost" href="https://github.com/asalbaharlouie" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div><span class="contact-orbit orbit-small"></span><span class="contact-orbit orbit-big"></span></div>
-    </section>
-  </main>
+  <!-- ============ OP-03 · SCRAPEZILLA ============ -->
+  <section class="opx" id="op-03" data-op data-shape="globe">
+    <div class="opx__bgword" aria-hidden="true">SCRAPEZILLA</div>
+    <div class="opx__hero">
+      <div class="opx__brief">
+        <p class="mono opx__tag">OPERATION 03 / 04 <span>· CODENAME</span></p>
+        <h2 class="opx__name glitch scramble" data-text="Scrapezilla">Scrapezilla</h2>
+        <p class="mono opx__status"><span class="g">● COMPLETE</span> · WEB SCRAPING / DASHBOARD</p>
+        <p class="opx__obj"><span class="mono">OBJECTIVE</span>Turn the web into data. Pick a category and brand, launch a background scraping job on Digikala, watch it live from a dashboard and walk away with a clean CSV.</p>
+        <dl class="stats">
+          <div><dt class="mono">API endpoints</dt><dd data-count="3">0</dd></div>
+          <div><dt class="mono">test suites</dt><dd data-count="4">0</dd></div>
+          <div><dt class="mono">max pages / job</dt><dd data-count="10">0</dd></div>
+          <div><dt class="mono">double-start guard</dt><dd data-count="409" class="r">0</dd></div>
+        </dl>
+        <ul class="loadout mono"><li>Python</li><li>requests</li><li>pandas</li><li>Flask</li><li>threading</li><li>JavaScript</li><li>pytest-cov</li><li>GitHub Actions</li></ul>
+        <a class="repo" href="https://github.com/asalbaharlouie/Scrapezilla" target="_blank" rel="noopener"><span class="mono">$ git clone</span> github.com/asalbaharlouie/Scrapezilla <i>↗</i></a>
+      </div>
+      <figure class="opx__model" data-tilt="10">
+        <pre class="ascii" aria-hidden="true"></pre>
+        <figcaption class="mono">MODEL · THE WEB <span>// rotating</span></figcaption>
+      </figure>
+    </div>
 
-  <footer class="footer section-shell"><a class="brand" href="#home"><span class="brand-mark">A<span>✳</span></span><span><span class="muted">0x</span>ASAL</span></a><p>BUILT WITH CURIOSITY, PYTHON & A SECURITY MINDSET.</p><button class="replay-intro" type="button">Replay flight ✦</button><a class="back-top" href="#home">BACK TO TOP ↑</a><span class="footer-year">© <span id="year"></span> ASAL BAHARLOUIE</span></footer>
+    <div class="opx__grid">
+      <div class="panel panel--wide flow" data-tilt="1.5">
+        <p class="panel__h mono"><span>// DATA HARVEST</span><span>dashboard → csv</span></p>
+        <div class="flow__stage" data-flow='[["DASHBOARD","category · brand"],["/api/start","POST"],["VALIDATE","409 if busy"],["WORKER","background thread"],["REQUESTS","fetch pages"],["DIGIKALA","product data"],["PANDAS","tabulate"],["CSV","export"],["/api/status","live polling"]]'></div>
+      </div>
+      <div class="panel replay" data-tilt="2">
+        <p class="panel__h mono"><span>// SESSION REPLAY</span><button class="replay__btn">↻ replay</button></p>
+        <pre class="replay__out mono" data-script="scrapezilla"></pre>
+      </div>
+      <div class="panel" data-tilt="2">
+        <p class="panel__h mono"><span>// ENDPOINT MAP</span><span>:5000</span></p>
+        <ul class="eps mono">
+          <li><b class="m m--get">GET</b><code>/</code><span>the dashboard</span><em>200</em></li>
+          <li><b class="m m--post">POST</b><code>/api/start</code><span>validate + launch job</span><em>200 · 400 · 409</em></li>
+          <li><b class="m m--get">GET</b><code>/api/status</code><span>progress · products</span><em>200</em></li>
+        </ul>
+        <p class="panel__h mono panel__h--sub"><span>// TEST SUITES</span></p>
+        <ul class="mlog mono">
+          <li>test_app.py — routes &amp; input validation</li>
+          <li>test_concurrency.py — one job at a time</li>
+          <li>test_csv.py — export handling</li>
+          <li>test_scraper.py — scraper behaviour</li>
+          <li>CI on every push &amp; pull request</li>
+        </ul>
+      </div>
+    </div>
+      <a class="brief__next" href="#op-04" data-go="op-04"><span class="mono">NEXT OPERATION</span><b>████████</b><i>→</i></a>
+  </section>
+
+  <!-- ============ OP-04 · CLASSIFIED ============ -->
+  <section class="opx opx--red" id="op-04" data-op>
+    <div class="opx__bgword" aria-hidden="true">CLASSIFIED</div>
+    <div class="locked">
+      <p class="mono opx__tag">OPERATION 04 / 04 <span>· CODENAME</span></p>
+      <h2 class="opx__name"><span class="r">████████</span></h2>
+      <p class="mono opx__status"><span class="r">● CLASSIFIED</span> · NETWORK SECURITY · CLEARANCE PENDING</p>
+
+      <div class="door" id="door" aria-hidden="true">
+        <div class="door__ring door__ring--1"></div>
+        <div class="door__ring door__ring--2"></div>
+        <div class="door__ring door__ring--3"></div>
+        <div class="door__dial"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="door__core mono" id="doorCore">SEALED</div>
+      </div>
+
+      <form class="crack mono" id="crack" autocomplete="off">
+        <label for="crackIn">passphrase:</label>
+        <input id="crackIn" type="password" placeholder="••••••••" spellcheck="false">
+        <button type="submit" class="btn">Try</button>
+        <button type="button" class="btn btn--red" id="brute">Brute force</button>
+      </form>
+      <pre class="crack__log mono" id="crackLog" aria-live="polite"></pre>
+    </div>
+      <a class="brief__next" href="#op-01" data-go="op-01"><span class="mono">NEXT OPERATION</span><b>UserCraft</b><i>→</i></a>
+  </section>
+
+  </div>
+</div>
+
+<script src="core.js"></script>
+<script src="story.js"></script>
+<script src="brief.js"></script>
 </body>
 </html>
